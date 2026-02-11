@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>She Said YES ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+background:black;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-family:'Segoe UI',sans-serif;
+text-align:center;
+}
+
+h1{
+font-size:35px;
+animation:pop 1s ease forwards;
+}
+
+@keyframes pop{
+from{transform:scale(0.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:explode 1.5s ease-out forwards;
+}
+
+@keyframes explode{
+to{
+transform:translate(var(--x), var(--y));
+opacity:0;
+}
+}
+
+.confetti{
+position:absolute;
+top:-10px;
+font-size:25px;
+animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div>
+<h1>You said YES! 😍❤️</h1>
+<h2>From today, it's Ankush ❤️ Pallabi forever ✨</h2>
+</div>
+
+<audio src="music.mp3" autoplay loop></audio>
+
+<script>
+
+/* Massive Fireworks */
+for(let i=0;i<250;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.style.left="50%";
+fw.style.top="50%";
+fw.style.setProperty("--x",(Math.random()*1000-500)+"px");
+fw.style.setProperty("--y",(Math.random()*1000-500)+"px");
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1500);
+}
+
+/* Confetti Rain */
+setInterval(()=>{
+let c=document.createElement("div");
+c.className="confetti";
+c.innerHTML="🎉";
+c.style.left=Math.random()*100+"vw";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+},150);
+
+</script>
+
+</body>
+</html>
